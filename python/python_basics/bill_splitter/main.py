@@ -8,7 +8,7 @@ desserts = 39.39
 drinks = 64.21
 
 running_total += appetizers + main_courses + desserts + drinks
-print(f'Total bill so far: {running_total}')
+print(f'Total bill so far: {running_total:.2f}')
 
 tip = running_total * 0.25
 print(f'Tip amount: {tip}')
@@ -20,4 +20,4 @@ final_bill = running_total / num_of_friends
 print(f'Bill per person: {final_bill}')
 
 each_pays = round(final_bill, 2)
-print(f'Each person pays: {each_pays}')
+print(f'Each person pays: {each_pays:.2f}')
