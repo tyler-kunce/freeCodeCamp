@@ -14,7 +14,7 @@ class Email:
 
     def display_full_email(self):
         self.mark_as_read()
-        print('\n--- Email ---')
+        print(f'\n{" Email ":-^29}')
         print(f'From: {self.sender.name}')
         print(f'To: {self.receiver.name}')
         print(f'Subject: {self.subject}')
@@ -113,6 +113,13 @@ bob = User('Bob')
 alice.send_email(bob, 'Hello', 'Hi Bob, how are you?')
 
 print(len(bob.inbox.emails))
+
+tory = User('Tory')
+ramy = User('Ramy')
+
+tory.send_email(ramy, 'Hello', 'Hi Ramy, just saying hello!')
+
+ramy.inbox.emails[0].display_full_email()
 
 '''
 
