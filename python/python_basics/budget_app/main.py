@@ -16,7 +16,8 @@ class Category:
             return False
 
     def get_balance(self):
-        pass
+        amounts = [entry['amount'] for entry in self.ledger]
+        return sum(amounts)
 
     def check_funds(self, amount):
         pass
