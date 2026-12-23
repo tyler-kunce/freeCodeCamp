@@ -2,8 +2,8 @@
 
 TO-DO
 --------------------------------
-Done: init, deposit, get_balance, check_funds, withdraw, 
-Next (in order): transfer, str, chart
+Done: init, deposit, get_balance, check_funds, withdraw, transfer, 
+Next (in order): str, chart
 
 '''
 
@@ -14,7 +14,6 @@ class Category:
 
     def deposit(self, amount, description=''):
         self.ledger.append({'amount': amount, 'description': description})
-        return self.ledger
 
     def withdraw(self, amount, description=''):
         if self.check_funds(amount):
@@ -28,6 +27,13 @@ class Category:
         amounts = [entry['amount'] for entry in self.ledger]
         return sum(amounts)
 
+    def transfer(self, amount, destination):
+        if self.withdraw(amount, description=f'Transfer to {destination.name}') is True:
+            destination.deposit(amount, description=f'Transfer from {self.name}')
+            return True
+        else:
+            return False
+        
     def check_funds(self, amount):
         if amount > self.get_balance():
             return False
@@ -37,13 +43,26 @@ class Category:
         # More efficient expression of the if/else statement:
         # return ( amount <= self.get_balance() )
 
+    def __str__(self):
+        pass
+
 def create_spend_chart(categories):
     pass
 
-food = Category('Food')
+""" food = Category('Food')
 food.deposit(1000, 'initial deposit')
+clothing = Category('Clothing')
 print(food.withdraw(10.15, 'groceries'))
 print(food.ledger)
 print(food.withdraw(5000, 'too much'))
 print(food.ledger)
 print(food.get_balance())
+print(food.transfer(250, 'clothing'))
+ """
+
+food = Category('Food')
+food.deposit(25, 'initial deposit')
+clothing = Category('Clothing')
+print(food.transfer(50, clothing))
+# print(food.ledger)
+# print(clothing.ledger)
